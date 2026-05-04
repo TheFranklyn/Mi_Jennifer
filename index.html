@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login de Amor</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #1a0b1c 0%, #4a154b 100%);
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Canvas for Fireworks */
+        #fireworksCanvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* Container for floating hearts */
+        .hearts-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        /* Glassmorphism Login Card */
+        .login-container {
+            position: relative;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 30px;
+            padding: clamp(30px, 8vw, 50px) clamp(20px, 5vw, 40px);
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2), 0 0 40px rgba(255, 105, 180, 0.4);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            color: #ffb6c1;
+            font-size: clamp(2.5rem, 12vw, 3.5rem);
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(255, 182, 193, 0.8), 0 0 20px rgba(255, 105, 180, 0.5);
+            animation: pulseText 2s infinite;
+        }
+
+        @keyframes pulseText {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        .romantic-message {
+            color: #fff;
+            font-size: clamp(0.9rem, 4vw, 1.1rem);
+            margin-bottom: 30px;
+            height: 24px;
+            transition: opacity 0.5s ease;
+            font-style: italic;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 25px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 15px 20px;
+            background: rgba(255, 255, 255, 0.15);
+            border: 2px solid transparent;
+            border-radius: 50px;
+            color: #fff;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .input-group input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .input-group input:focus {
+            background: rgba(255, 255, 255, 0.25);
+            border-color: #ff69b4;
+            box-shadow: 0 0 15px rgba(255, 105, 180, 0.5);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(45deg, #ff1493, #ff69b4);
+            border: none;
+            border-radius: 50px;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255, 20, 147, 0.4);
+            position: relative;
+            overflow: hidden;
+            font-family: 'Poppins', sans-serif;
+            margin-top: 10px;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 8px 25px rgba(255, 20, 147, 0.6);
+        }
+
+        .login-btn:active {
+            transform: translateY(1px);
+        }
+
+        /* Heart animation CSS */
+        .heart {
+            position: absolute;
+            bottom: -100px;
+            font-size: 20px;
+            color: #ff69b4;
+            animation: floatUp linear forwards;
+            filter: drop-shadow(0 0 5px rgba(255, 105, 180, 0.8));
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(1);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-120vh) rotate(360deg) scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        /* Sparkles */
+        .sparkle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 0 10px white, 0 0 20px white;
+            animation: twinkle linear infinite;
+        }
+
+        @keyframes twinkle {
+
+            0%,
+            100% {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.5);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Canvas for fireworks -->
+    <canvas id="fireworksCanvas"></canvas>
+
+    <!-- Container for floating elements -->
+    <div class="hearts-container" id="heartsContainer"></div>
+
+    <!-- Login Box -->
+    <div class="login-container">
+        <h1>Mi Amor</h1>
+        <div class="romantic-message" id="messageBox">Eres la luz de mi vida ✨</div>
+
+        <form onsubmit="handleLogin(event)">
+            <div class="input-group">
+                <input type="text" placeholder="Tu nombre o apodo cariñoso" required>
+            </div>
+            <div class="input-group">
+                <input type="password" placeholder="La contraseña de nuestro corazón" required>
+            </div>
+            <button type="submit" class="login-btn" id="loginBtn">Entrar a nuestro mundo ❤️</button>
+        </form>
+    </div>
+
+    <script>
+        // --- 1. Rotating Romantic Messages ---
+        const messages = [
+            "Eres la luz de mi vida ✨",
+            "Mi lugar favorito es a tu lado 💑",
+            "Cada latido de mi corazón es tuyo 💓",
+            "Tú eres mi principio y mi fin 🌹",
+            "Contigo todo es más bonito 🌸",
+            "Haces que mi mundo sonría 💖"
+        ];
+
+        let msgIndex = 0;
+        const messageBox = document.getElementById('messageBox');
+
+        setInterval(() => {
+            messageBox.style.opacity = 0;
+            setTimeout(() => {
+                msgIndex = (msgIndex + 1) % messages.length;
+                messageBox.innerText = messages[msgIndex];
+                messageBox.style.opacity = 1;
+            }, 500);
+        }, 3500); // Change message every 3.5 seconds
+
+        // --- 2. Floating Hearts & Background Sparkles ---
+        const heartsContainer = document.getElementById('heartsContainer');
+        const heartSymbols = ['❤️', '💖', '💕', '💗', '💓', '✨'];
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerText = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 5 + 6 + 's'; // 6 to 11 seconds
+            heart.style.fontSize = Math.random() * 20 + 15 + 'px'; // 15px to 35px
+            heartsContainer.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 11000);
+        }
+
+        // Spawn a heart every 400ms
+        setInterval(createHeart, 400);
+
+        function createSparkles() {
+            for (let i = 0; i < 40; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.classList.add('sparkle');
+                sparkle.style.left = Math.random() * 100 + 'vw';
+                sparkle.style.top = Math.random() * 100 + 'vh';
+                sparkle.style.animationDuration = Math.random() * 2 + 1 + 's';
+                sparkle.style.animationDelay = Math.random() * 2 + 's';
+                heartsContainer.appendChild(sparkle);
+            }
+        }
+        createSparkles();
+
+        // --- 3. Fireworks Animation ---
+        const canvas = document.getElementById('fireworksCanvas');
+        const ctx = canvas.getContext('2d');
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        class Particle {
+            constructor(x, y, color) {
+                this.x = x;
+                this.y = y;
+                this.color = color;
+                this.radius = Math.random() * 2 + 1;
+                const angle = Math.random() * Math.PI * 2;
+                const velocity = Math.random() * 5 + 2;
+                this.dx = Math.cos(angle) * velocity;
+                this.dy = Math.sin(angle) * velocity;
+                this.friction = 0.95;
+                this.gravity = 0.05;
+                this.alpha = 1;
+                this.decay = Math.random() * 0.015 + 0.015;
+            }
+
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = this.alpha;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+                ctx.shadowBlur = 10;
+                ctx.shadowColor = this.color;
+                ctx.restore();
+            }
+
+            update() {
+                this.dx *= this.friction;
+                this.dy *= this.friction;
+                this.dy += this.gravity;
+                this.x += this.dx;
+                this.y += this.dy;
+                this.alpha -= this.decay;
+            }
+        }
+
+        class Firework {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = canvas.height;
+                this.targetY = Math.random() * canvas.height * 0.4;
+                this.speed = 3 + Math.random() * 4;
+                this.angle = -Math.PI / 2 + (Math.random() * 0.5 - 0.25);
+                this.dx = Math.cos(this.angle) * this.speed;
+                this.dy = Math.sin(this.angle) * this.speed;
+                // Romantic colors: Pinks, purples, reds, whites
+                const colors = ['#ff1493', '#ff69b4', '#ffb6c1', '#ffffff', '#ff0000', '#da70d6'];
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+                this.trail = [];
+                this.exploded = false;
+            }
+
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, 2, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+
+                if (this.trail.length > 0) {
+                    ctx.beginPath();
+                    ctx.moveTo(this.trail[0].x, this.trail[0].y);
+                    for (let i = 1; i < this.trail.length; i++) {
+                        ctx.lineTo(this.trail[i].x, this.trail[i].y);
+                    }
+                    ctx.strokeStyle = this.color;
+                    ctx.lineWidth = 1;
+                    ctx.stroke();
+                }
+            }
+
+            update() {
+                this.trail.push({ x: this.x, y: this.y });
+                if (this.trail.length > 10) this.trail.shift();
+
+                this.x += this.dx;
+                this.y += this.dy;
+                this.dy += 0.02; // Gravity
+
+                if (this.dy >= 0 || this.y <= this.targetY) {
+                    this.exploded = true;
+                    createParticles(this.x, this.y, this.color);
+                }
+            }
+        }
+
+        let fireworks = [];
+        let particles = [];
+
+        function createParticles(x, y, color) {
+            for (let i = 0; i < 60; i++) {
+                particles.push(new Particle(x, y, color));
+            }
+        }
+
+        function animateFireworks() {
+            // Create trailing effect by filling with opacity
+            ctx.fillStyle = 'rgba(26, 11, 28, 0.2)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Randomly launch fireworks (adjust probability to control frequency)
+            if (Math.random() < 0.03) {
+                fireworks.push(new Firework());
+            }
+
+            for (let i = fireworks.length - 1; i >= 0; i--) {
+                fireworks[i].draw();
+                fireworks[i].update();
+                if (fireworks[i].exploded) {
+                    fireworks.splice(i, 1);
+                }
+            }
+
+            for (let i = particles.length - 1; i >= 0; i--) {
+                particles[i].draw();
+                particles[i].update();
+                if (particles[i].alpha <= 0) {
+                    particles.splice(i, 1);
+                }
+            }
+
+            requestAnimationFrame(animateFireworks);
+        }
+
+        animateFireworks();
+
+        // --- 4. Interactive Events ---
+        function handleLogin(event) {
+            event.preventDefault();
+
+            const usernameInput = document.querySelector('input[type="text"]');
+            const passwordInput = document.querySelector('input[type="password"]');
+            const btn = document.getElementById('loginBtn');
+
+            const username = usernameInput.value.trim().toLowerCase();
+            const password = passwordInput.value.trim();
+
+            // Credenciales de prueba
+            if ((username === 'mi amor' || username === 'amor') && password === 'te amo') {
+                btn.innerText = "Te amo... ✨";
+                btn.style.background = "linear-gradient(45deg, #32cd32, #00fa9a)"; // Verde romántico? o dejarlo igual
+
+                // Create a massive explosion on login
+                const colors = ['#ff1493', '#ff69b4', '#ffb6c1', '#ffffff'];
+                for (let i = 0; i < 8; i++) {
+                    setTimeout(() => {
+                        const x = canvas.width / 2 + (Math.random() * 300 - 150);
+                        const y = canvas.height / 2 + (Math.random() * 300 - 150);
+                        const color = colors[Math.floor(Math.random() * colors.length)];
+                        createParticles(x, y, color);
+                    }, i * 150);
+                }
+
+                // Redirigir a la página de la galaxia de amor después de 3 segundos
+                setTimeout(() => {
+                    window.location.href = "home.html";
+                }, 3000);
+            } else {
+                btn.innerText = "Contraseña incorrecta 💔";
+                btn.style.background = "linear-gradient(45deg, #ff0000, #dc143c)";
+                setTimeout(() => {
+                    btn.innerText = "Entrar a nuestro mundo ❤️";
+                    btn.style.background = "linear-gradient(45deg, #ff1493, #ff69b4)";
+                }, 2000);
+            }
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestra Galaxia de Amor</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap');
+
+        body,
+        html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #050110;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        #galaxyCanvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .center-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+            text-align: center;
+            pointer-events: none;
+            width: 90%;
+        }
+
+        .center-text h1 {
+            font-family: 'Dancing Script', cursive;
+            color: #fff;
+            font-size: clamp(3rem, 12vw, 5rem);
+            text-shadow: 0 0 20px #ff69b4, 0 0 40px #ff1493, 0 0 60px #8a2be2;
+            animation: breathe 4s ease-in-out infinite;
+            white-space: normal;
+            line-height: 1.1;
+            margin: 0;
+        }
+
+        .center-text p {
+            color: #ffb6c1;
+            font-size: clamp(1.2rem, 5vw, 1.8rem);
+            margin-top: 15px;
+            text-shadow: 0 0 10px rgba(255, 182, 193, 0.8);
+            letter-spacing: 1px;
+            animation: fadeInOut 3s infinite alternate;
+        }
+
+        @keyframes breathe {
+
+            0%,
+            100% {
+                transform: scale(1);
+                text-shadow: 0 0 20px #ff69b4, 0 0 40px #ff1493;
+            }
+
+            50% {
+                transform: scale(1.05);
+                text-shadow: 0 0 30px #ff69b4, 0 0 60px #ff1493, 0 0 90px #8a2be2;
+            }
+        }
+
+        @keyframes fadeInOut {
+            0% {
+                opacity: 0.6;
+            }
+
+            100% {
+                opacity: 1;
+            }
+        }
+
+        .floating-message {
+            position: absolute;
+            font-family: 'Dancing Script', cursive;
+            color: white;
+            font-size: clamp(1.5rem, 8vw, 2.2rem);
+            text-shadow: 0 0 10px #ff69b4, 0 0 20px #8a2be2, 0 0 30px #4b0082;
+            opacity: 0;
+            z-index: 5;
+            pointer-events: none;
+            transition: all 4s ease-out;
+            white-space: normal;
+            width: 90%;
+            text-align: center;
+            left: 50%;
+        }
+
+        /* Glowing space orbs/nebulas */
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.4;
+            z-index: 0;
+            pointer-events: none;
+            animation: floatOrb 20s infinite alternate;
+        }
+
+        @keyframes floatOrb {
+            0% {
+                transform: scale(1) translate(0, 0);
+            }
+
+            100% {
+                transform: scale(1.5) translate(50px, -50px);
+            }
+        }
+
+        /* --- CSS Bear --- */
+        .bear-container {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 20;
+            animation: floatBear 4s ease-in-out infinite;
+        }
+
+        @keyframes floatBear {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-20px); }
+        }
+
+        .bear {
+            position: relative;
+            width: 150px;
+            height: 180px;
+        }
+
+        :root {
+            --bear-color: #c98b5a; /* Cute light brown */
+            --bear-light: #f5deb3;
+            --bear-dark: #5e3a23;
+        }
+
+        /* Head */
+        .bear .head {
+            position: absolute;
+            top: 20px;
+            left: 25px;
+            width: 100px;
+            height: 90px;
+            background-color: var(--bear-color);
+            border-radius: 50%;
+            z-index: 2;
+            box-shadow: inset -5px -5px 15px rgba(0,0,0,0.1);
+            animation: bobHead 2s infinite alternate;
+            transform-origin: bottom center;
+        }
+
+        @keyframes bobHead {
+            0% { transform: rotate(-3deg); }
+            100% { transform: rotate(3deg); }
+        }
+
+        /* Ears */
+        .bear .ear {
+            position: absolute;
+            top: 10px;
+            width: 35px;
+            height: 35px;
+            background-color: var(--bear-color);
+            border-radius: 50%;
+            z-index: 1;
+            animation: bobHead 2s infinite alternate;
+            transform-origin: bottom center;
+        }
+
+        .bear .ear::after {
+            content: '';
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            width: 18px;
+            height: 18px;
+            background-color: var(--bear-light);
+            border-radius: 50%;
+        }
+
+        .bear .ear.left { left: 15px; }
+        .bear .ear.right { right: 15px; }
+
+        /* Eyes */
+        .bear .eye {
+            position: absolute;
+            top: 35px;
+            width: 12px;
+            height: 12px;
+            background-color: var(--bear-dark);
+            border-radius: 50%;
+            animation: blink 4s infinite;
+        }
+
+        .bear .eye.left { left: 25px; }
+        .bear .eye.right { right: 63px; }
+
+        .bear .eye::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 4px;
+            height: 4px;
+            background-color: white;
+            border-radius: 50%;
+        }
+
+        @keyframes blink {
+            0%, 96%, 98%, 100% { transform: scaleY(1); }
+            97%, 99% { transform: scaleY(0.1); }
+        }
+
+        /* Muzzle */
+        .bear .muzzle {
+            position: absolute;
+            bottom: 15px;
+            left: 30px;
+            width: 40px;
+            height: 30px;
+            background-color: var(--bear-light);
+            border-radius: 50%;
+        }
+
+        .bear .nose {
+            position: absolute;
+            top: 5px;
+            left: 12px;
+            width: 16px;
+            height: 10px;
+            background-color: var(--bear-dark);
+            border-radius: 50%;
+        }
+
+        .bear .mouth {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            width: 10px;
+            height: 10px;
+            border-bottom: 2px solid var(--bear-dark);
+            border-radius: 50%;
+        }
+
+        /* Blush */
+        .bear .blush {
+            position: absolute;
+            bottom: 30px;
+            width: 15px;
+            height: 10px;
+            background-color: rgba(255, 105, 180, 0.6);
+            border-radius: 50%;
+        }
+
+        .bear .blush.left { left: 10px; }
+        .bear .blush.right { right: 10px; }
+
+        /* Body */
+        .bear .body {
+            position: absolute;
+            bottom: 10px;
+            left: 35px;
+            width: 80px;
+            height: 80px;
+            background-color: var(--bear-color);
+            border-radius: 40px 40px 30px 30px;
+            z-index: 1;
+            box-shadow: inset -5px -5px 15px rgba(0,0,0,0.1);
+        }
+
+        /* Arms */
+        .bear .arm {
+            position: absolute;
+            top: 15px;
+            width: 30px;
+            height: 50px;
+            background-color: var(--bear-color);
+            border-radius: 15px;
+            transform-origin: top center;
+        }
+
+        .bear .arm.left {
+            left: -15px;
+            transform: rotate(20deg);
+        }
+
+        .bear .arm.right {
+            right: -15px;
+            transform: rotate(-130deg);
+            animation: wave 2s infinite alternate;
+        }
+
+        @keyframes wave {
+            0% { transform: rotate(-130deg); }
+            100% { transform: rotate(-160deg); }
+        }
+
+        /* Legs */
+        .bear .leg {
+            position: absolute;
+            bottom: -15px;
+            width: 35px;
+            height: 40px;
+            background-color: var(--bear-color);
+            border-radius: 15px;
+        }
+
+        .bear .leg.left { left: 0px; }
+        .bear .leg.right { right: 45px; }
+
+        /* Prop */
+        .bear .heart-prop {
+            position: absolute;
+            top: 40px;
+            right: -45px;
+            font-size: 35px;
+            z-index: 3;
+            animation: heartBeatProp 1s infinite alternate;
+            filter: drop-shadow(0 0 10px #ff1493);
+        }
+
+        @keyframes heartBeatProp {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.3); }
+        }
+    </style>
+</head>
+
+<body>
+
+    <canvas id="galaxyCanvas"></canvas>
+
+    <!-- Nebulas in background -->
+    <div class="orb"
+        style="width: 400px; height: 400px; background: #ff1493; top: -100px; left: -100px; animation-duration: 25s;">
+    </div>
+    <div class="orb"
+        style="width: 500px; height: 500px; background: #8a2be2; bottom: -150px; right: -100px; animation-duration: 30s; animation-delay: 2s;">
+    </div>
+    <div class="orb"
+        style="width: 300px; height: 300px; background: #00bfff; top: 40%; left: 40%; animation-duration: 40s; opacity: 0.2;">
+    </div>
+
+    <div class="center-text">
+        <h1 style="animation: breathe 4s ease-in-out infinite;">Mi Universo Eres Tú</h1>
+        <p>Un espacio solo para nuestro amor 🌌❤️</p>
+    </div>
+
+    <!-- Pure CSS Bear -->
+    <div class="bear-container">
+        <div class="bear">
+            <div class="ear left"></div>
+            <div class="ear right"></div>
+            <div class="head">
+                <div class="eye left"></div>
+                <div class="eye right"></div>
+                <div class="muzzle">
+                    <div class="nose"></div>
+                    <div class="mouth"></div>
+                </div>
+                <div class="blush left"></div>
+                <div class="blush right"></div>
+            </div>
+            <div class="body">
+                <div class="arm left"></div>
+                <div class="arm right"></div>
+                <div class="leg left"></div>
+                <div class="leg right"></div>
+            </div>
+            <div class="heart-prop">❤️</div>
+        </div>
+    </div>
+
+    <script>
+        // --- 1. Galaxy Canvas Animation ---
+        const canvas = document.getElementById('galaxyCanvas');
+        const ctx = canvas.getContext('2d');
+
+        let width = canvas.width = window.innerWidth;
+        let height = canvas.height = window.innerHeight;
+
+        window.addEventListener('resize', () => {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        });
+
+        // Stars setup (Hyperdrive / Warp effect towards center)
+        const stars = [];
+        const numStars = 800;
+        let centerX = width / 2;
+        let centerY = height / 2;
+
+        for (let i = 0; i < numStars; i++) {
+            stars.push({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                z: Math.random() * width, // 3D depth
+                color: Math.random() > 0.7 ? '#ffb6c1' : (Math.random() > 0.4 ? '#e0b0ff' : '#ffffff')
+            });
+        }
+
+        const shootingStars = [];
+
+        function drawGalaxy() {
+            ctx.fillStyle = 'rgba(5, 1, 16, 0.4)'; // Dark background with slight transparency for trails
+            ctx.fillRect(0, 0, width, height);
+
+            centerX = width / 2;
+            centerY = height / 2;
+
+            // Draw 3D moving stars
+            for (let i = 0; i < numStars; i++) {
+                let star = stars[i];
+
+                // Move star closer (decrease Z)
+                star.z -= 2; // Speed of space travel
+
+                // Reset if it goes past the screen
+                if (star.z <= 0) {
+                    star.z = width;
+                    star.x = Math.random() * width;
+                    star.y = Math.random() * height;
+                }
+
+                // Project 3D to 2D
+                let scale = 300 / star.z;
+                let projectedX = (star.x - centerX) * scale + centerX;
+                let projectedY = (star.y - centerY) * scale + centerY;
+                let radius = scale * 1.5;
+
+                // Draw if inside screen bounds
+                if (projectedX > 0 && projectedX < width && projectedY > 0 && projectedY < height) {
+                    ctx.beginPath();
+                    ctx.arc(projectedX, projectedY, radius, 0, Math.PI * 2);
+                    ctx.fillStyle = star.color;
+                    ctx.fill();
+                }
+            }
+
+            // Draw shooting stars / Comets
+            if (Math.random() < 0.03) {
+                shootingStars.push({
+                    x: Math.random() * width,
+                    y: 0,
+                    length: Math.random() * 100 + 40,
+                    speed: Math.random() * 15 + 10,
+                    angle: Math.PI / 4 + (Math.random() * 0.2 - 0.1), // diagonal roughly
+                    color: Math.random() > 0.5 ? '#ff1493' : '#00ffff'
+                });
+            }
+
+            for (let i = shootingStars.length - 1; i >= 0; i--) {
+                let ss = shootingStars[i];
+                ctx.beginPath();
+                ctx.moveTo(ss.x, ss.y);
+                ctx.lineTo(ss.x - Math.cos(ss.angle) * ss.length, ss.y - Math.sin(ss.angle) * ss.length);
+                ctx.strokeStyle = ss.color;
+                ctx.lineWidth = 2;
+                ctx.stroke();
+
+                ss.x += Math.cos(ss.angle) * ss.speed;
+                ss.y += Math.sin(ss.angle) * ss.speed;
+
+                if (ss.x > width + ss.length || ss.y > height + ss.length) {
+                    shootingStars.splice(i, 1);
+                }
+            }
+
+            requestAnimationFrame(drawGalaxy);
+        }
+
+        drawGalaxy();
+
+        // --- 2. Floating Love Messages ---
+        const messages = [
+            "Te amo hasta el infinito 🚀",
+            "Cada estrella es un beso para ti 💫",
+            "Mi galaxia favorita eres tú 🌌",
+            "Nuestro amor es más grande que el cosmos ✨",
+            "Brillas más que cualquier estrella ⭐",
+            "Siempre juntos en este viaje 🛸",
+            "Eres el centro de mi universo 🌍❤️",
+            "Me pierdo en tus ojos como en el espacio 🌠",
+            "Contigo toco el cielo ☁️💖",
+            "Hasta la luna y de regreso 🌙",
+            "Eres mi eclipse perfecto 🌘",
+            "Mi amor por ti no tiene gravedad 🪐"
+        ];
+
+        function showRandomMessage() {
+            const msg = document.createElement('div');
+            msg.classList.add('floating-message');
+            msg.innerText = messages[Math.floor(Math.random() * messages.length)];
+
+            // Position it centrally but with random vertical position
+            let topPos = Math.random() * 70 + 10; // 10% to 80%
+
+            msg.style.top = topPos + '%';
+
+            // Random slight rotation
+            const rot = Math.random() * 10 - 5; // -5 to 5 degrees
+            msg.style.transform = `translateX(-50%) rotate(${rot}deg) scale(0.8)`;
+
+            document.body.appendChild(msg);
+
+            // Trigger reflow to apply CSS transition
+            void msg.offsetWidth;
+
+            // Fade in and scale up slightly, moving up
+            msg.style.opacity = 1;
+            msg.style.transform = `translateX(-50%) rotate(${rot}deg) scale(1) translateY(-20px)`;
+
+            // Fade out and remove
+            setTimeout(() => {
+                msg.style.opacity = 0;
+                msg.style.transform = `translateX(-50%) rotate(${rot}deg) scale(1.1) translateY(-60px)`;
+                setTimeout(() => {
+                    msg.remove();
+                }, 4000);
+            }, 3000); // Wait 3 seconds before fading out
+        }
+
+        // Spawn a new message every 2.5 seconds
+        setInterval(showRandomMessage, 2500);
+        // Start one immediately
+        showRandomMessage();
+
+        // --- 3. Click to create heart explosions ---
+        window.addEventListener('click', (e) => {
+            for (let i = 0; i < 5; i++) {
+                const heart = document.createElement('div');
+                heart.innerText = ['❤️', '💖', '✨', '💕'][Math.floor(Math.random() * 4)];
+                heart.style.position = 'absolute';
+                heart.style.left = e.clientX + 'px';
+                heart.style.top = e.clientY + 'px';
+                heart.style.fontSize = Math.random() * 20 + 20 + 'px';
+                heart.style.pointerEvents = 'none';
+                heart.style.zIndex = '100';
+
+                // Random explosion direction
+                const angle = Math.random() * Math.PI * 2;
+                const distance = Math.random() * 100 + 50;
+                const tx = Math.cos(angle) * distance;
+                const ty = Math.sin(angle) * distance;
+
+                heart.style.transition = 'all 1s cubic-bezier(0.25, 1, 0.5, 1)';
+                heart.style.transform = `translate(-50%, -50%) scale(0)`;
+                heart.style.opacity = 1;
+
+                document.body.appendChild(heart);
+
+                setTimeout(() => {
+                    heart.style.transform = `translate(calc(-50% + ${tx}px), calc(-50% + ${ty}px)) scale(1.5) rotate(${Math.random() * 180}deg)`;
+                    heart.style.opacity = 0;
+                }, 10);
+
+                setTimeout(() => heart.remove(), 1000);
+            }
+        });
+
+    </script>
+</body>
+
+</html>
